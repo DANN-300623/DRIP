@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DRIP, nail studio</title>
+<meta name="description" content="Manicure, gel polish and pedicure. Pick a service, choose a look and send your booking as a ready-made message.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DRIP, nail studio">
+<meta property="og:description" content="Pick a service, choose a look and send your booking as a ready-made message.">
+<meta name="theme-color" content="#B4B7B9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 52V28C16 14 24 6 32 6s16 8 16 22v24c0 4-6 6-16 6s-16-2-16-6z' fill='%231C3A74'/%3E%3Cpath d='M25 20v18' stroke='%238FB4E8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/lak.css?v=15">
+</head>
+<body>
+<a class="preskoci" href="#termin">Skip to booking</a>
+
+<header class="zaglavlje" id="zaglavlje">
+  <a class="logo" href="#vrh">DRIP</a>
+  <nav class="meni" id="meni" aria-label="Main menu">
+    <a href="#radovi">Looks</a>
+    <a href="#cenovnik">Prices</a>
+    <a href="#termin">Your booking</a>
+    <a href="#proba">Try a color</a>
+    <a href="#kontakt">Contact</a>
+  </nav>
+  <a class="zag-dugme" href="#termin">Book a visit</a>
+  <button class="meni-dugme" id="meni-dugme" type="button" aria-expanded="false" aria-controls="meni">Menu</button>
+</header>
+
+<main id="vrh">
+  <section class="hero" id="hero" aria-labelledby="hero-n">
+    <canvas id="platno" aria-hidden="true"></canvas>
+    <div class="police" id="police"></div>
+    <div class="poruka" id="poruka">
+      <h1 id="hero-n" aria-live="polite">Polish up.</h1>
+      <p id="hero-p">Manicure, gel and pedicure. Tap a&nbsp;service and book in a&nbsp;minute.</p>
+      <a class="dugme" id="hero-d" href="#termin">Book a visit</a>
+    </div>
+    <div class="usluge-red" id="red" role="group" aria-label="Choose a service"></div>
+  </section>
+
+  <section class="radovi" id="radovi" aria-labelledby="radovi-n">
+    <div class="blok radovi-vrh"><h2 id="radovi-n">Pick a look.</h2><p>Swipe the fan. Tap a photo to enlarge it.</p></div>
+    <div class="lepeza" id="lepeza" role="group" aria-label="Nail photos">
+      <button type="button" data-u="1" data-ime="Dark plum, matte"><img src="slike/radovi/01.jpg" width="720" height="960" alt="Hands with short matte dark purple nails on a green dress" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="3" data-ime="Long French"><img src="slike/radovi/02.jpg" width="720" height="960" alt="Hand with long square French nails" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="1" data-ime="Red with a wave"><img src="slike/radovi/03.jpg" width="720" height="960" alt="Red almond nails, two with a white wave and gold glitter" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="2" data-ime="Coral with crystals"><img src="slike/radovi/04.jpg" width="720" height="960" alt="Coral nails with a line of crystals and a bow" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="4" data-ime="French with an initial"><img src="slike/radovi/05.jpg" width="720" height="960" alt="French nails with a letter on the ring finger" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="3" data-ime="Coffin French"><img src="slike/radovi/06.jpg" width="720" height="960" alt="Coffin-shaped French nails on a red background" loading="lazy" draggable="false"></button>
+      <button type="button" data-u="3" data-ime="Pink with a pattern"><img src="slike/radovi/07.jpg" width="720" height="960" alt="Pointed pink nails with a red pattern" loading="lazy" draggable="false"></button>
+    </div>
+    <div class="blok radovi-dno">
+      <button type="button" class="strela" id="nazad" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <p id="rad" aria-live="off"><strong id="rad-ime"></strong><span id="rad-usluga"></span></p>
+      <button type="button" class="strela" id="napred" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+      <button type="button" class="dugme dugme-boja" id="ovako">Choose this look</button>
+      <p class="uz-zahtev">The photo number goes into your message, so the studio knows what you want.</p>
+      <p class="sitno">Sample photos from Pexels.</p>
+    </div>
+  </section>
+
+  <section class="potezi" id="cenovnik" aria-labelledby="cene-n">
+    <div class="blok potezi-vrh">
+      <h2 id="cene-n">Prices</h2>
+      <p>The longer it takes, the longer the stroke. Tap everything you want and it goes straight into your booking. <span class="sitno">Sample services and prices.</span></p>
+    </div>
+    <ul id="lista"></ul>
+  </section>
+
+  <section class="recenica" id="termin" aria-labelledby="rec-n">
+    <div class="blok rec-red">
+      <div class="sto">
+        <svg id="ruka" viewBox="0 0 640 400" role="img"></svg>
+        <div class="ideja-red" id="ideja-red" hidden></div>
+        <p class="opis" id="opis"></p>
+        <div class="ploca" id="ploca" role="region" aria-labelledby="ploca-n">
+          <div class="ploca-vrh"><h3 id="ploca-n" tabindex="-1">Edit booking</h3><button type="button" id="gotovo">Done</button></div>
+          <div id="opcije"></div>
+        </div>
+      </div>
+      <form class="pismo" id="pismo" novalidate>
+        <div class="pismo-vrh metal"><h2 id="rec-n">Your booking</h2><p class="zbir" aria-live="polite"><strong id="cena"></strong> <span id="vreme"></span></p></div>
+        <div class="pismo-telo">
+        <p class="uputstvo" id="uputstvo">Tap a white field to change it.</p>
+        <div class="tekst" id="tekst">
+          <p><span class="oz">I'd like</span> <button type="button" data-t="usluge"></button></p>
+          <p id="rec-nokti"><span class="oz">Nails</span> <button type="button" data-t="duzina"></button> <button type="button" data-t="oblik"></button></p>
+          <p><span class="oz">Day</span> <button type="button" data-t="dan"></button></p>
+          <p><span class="oz">Time</span> <button type="button" data-t="sat"></button></p>
+          <p><label class="oz" for="ime">My name</label> <input id="ime" name="ime" placeholder="your name" autocomplete="given-name" maxlength="40"></p>
+          <p id="rec-ideja"><span class="oz">Idea</span> <button type="button" class="po-zelji" data-t="ideja">add a photo or color</button></p>
+        </div>
+        <p class="greska" id="greska" role="alert"></p>
+        <button class="dugme dugme-boja" type="submit">Create my message</button>
+        <p class="sitno">We write the message, you send it. Your visit is booked once the studio replies.</p>
+        </div>
+      </form>
+      <div class="pismo" id="potvrda" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+
+  <section class="proba" id="proba" aria-labelledby="proba-n">
+    <div class="blok proba-red">
+      <div class="proba-tekst">
+        <h2 id="proba-n">Got a color in mind?</h2>
+        <p>Tap an idea, or pick a color and paint nail by nail. Then add it to your booking.</p>
+      </div>
+      <div class="sto2" id="sto2">
+        <canvas id="radni" aria-hidden="true"></canvas>
+        <div id="hvat"></div>
+        <svg id="cetkica" viewBox="0 0 44 190" aria-hidden="true"><path d="M12 4h20l3 92H9z" fill="var(--n)"/><path d="M16 4h5l-1 92h-6z" fill="var(--s)" opacity=".7"/><path d="M27 4h5l3 92h-7z" fill="#000" opacity=".35"/><path d="M19 96h6v44h-6z" fill="#9BA3AB"/><path d="M15 138h14l2 30c0 10-4 18-9 20-5-2-9-10-9-20z" fill="var(--n)"/><path d="M18 142l-1 30" stroke="var(--s)" stroke-width="2.5" opacity=".7" fill="none" stroke-linecap="round"/></svg>
+      </div>
+      <div class="proba-alat">
+        <div class="predlozi" id="predlozi" role="group" aria-label="Ideas"></div>
+        <p class="proba-boja" aria-live="polite">Color: <strong id="ime-boje"></strong></p>
+        <div class="paleta" id="paleta" role="group" aria-label="Polish colors"></div>
+        <div class="proba-sitno"><button type="button" class="tiho" id="sve">Paint all</button><button type="button" class="tiho" id="ispocetka">Remove polish</button></div>
+        <p class="proba-poruka" id="proba-poruka" role="status">Your colors go into the message. You make the final choice at the studio.</p>
+      </div>
+    </div>
+    <div class="traka-boje" id="traka-boje"><p>Your pick<strong id="traka-ime"></strong></p><button type="button" class="dugme dugme-boja" id="dodaj">Add to booking</button></div>
+  </section>
+</main>
+
+<footer class="kraj metal" id="kontakt">
+  <div class="blok">
+    <h2>See you.</h2>
+    <dl>
+      <div><dt>Address</dt><dd>Your address goes here</dd></div>
+      <div><dt>Phone</dt><dd>Your phone goes here</dd></div>
+      <div><dt>Opening hours</dt><dd>Your hours go here</dd></div>
+      <div><dt>Instagram</dt><dd>Your Instagram goes here</dd></div>
+    </dl>
+    <p class="molba">Can't make it? Let us know at least a day ahead, so someone else can take your spot.</p>
+    <div class="kraj-dno"><span>© DRIP, nail studio</span><span>Website by <span class="potpis">DANN<i>.</i>web<i>.</i>workshop</span></span></div>
+  </div>
+</footer>
+
+<dialog id="uvecano" aria-label="Enlarged photo">
+  <img id="uv-slika" alt="" draggable="false">
+  <button type="button" class="uv-zatvori" id="uv-zatvori">Close</button>
+  <button type="button" class="strela uv-levo" id="uv-levo" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button type="button" class="strela uv-desno" id="uv-desno" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="uv-dno"><p aria-live="polite"><strong id="uv-ime"></strong><span id="uv-usluga"></span></p><button type="button" class="dugme" id="uv-ovako">Choose this look</button></div>
+</dialog>
+
+<div id="dann-demo" style="position:fixed;left:0;right:0;bottom:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;padding:10px 16px;background:#17181A;color:#F2F0EB;font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;box-shadow:0 -4px 16px rgba(0,0,0,.25)">
+  <b style="background:#C1361E;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;letter-spacing:.08em">DEMO</b>
+  <span>This business is not real. Sample website by <b style="color:#F28670">DANN.web.workshop</b></span>
+</div>
+
+<script src="js/settings.js?v=1"></script>
+<script src="js/lak.js?v=15"></script>
+</body>
+</html>
