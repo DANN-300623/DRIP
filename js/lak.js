@@ -355,7 +355,7 @@ function nokti(){
   const cist=n=>{n.radi++;n.polja.forEach(q=>q.b=-1);n.boje.clear();n.sloj.clearRect(-n.w,-n.L-20,n.w*2,n.L+40);n.novo=true};
   const PREDLOZI=[["French",[15,15,15,15,15],1],["Classic red",[12,12,12,12,12]],["Nude",[10,10,10,10,10]],["Dark plum",[5,5,5,5,5]],["Pink French",[11,11,11,11,11],1],["Metallic mix",[0,3,5,2,4]]];
   const oznaci=()=>[...$("predlozi").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===predlog));
-  const imena=()=>{if(predlog!==null)return [PREDLOZI[predlog][0]];const k=[...new Set(N.flatMap(n=>[...n.boje]))].map(i=>NIJANSE[i][0]);return k};
+  const imena=()=>{if(predlog!==null)return [`set ${predlog+1}, ${PREDLOZI[predlog][0]}`];const k=[...new Set(N.flatMap(n=>[...n.boje]))].map(i=>PALETA.includes(i)?`no. ${PALETA.indexOf(i)+1} ${NIJANSE[i][0]}`:NIJANSE[i][0]);return k};
   const kratko=k=>k.length>3?`${k.length} colors`:spoji(k).toLowerCase().replace("french","French");
   let sklonjena=false;
   let uDelu=false;
@@ -407,9 +407,9 @@ function nokti(){
   hvat.addEventListener("pointerup",kraj);hvat.addEventListener("pointercancel",kraj);
   hvat.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&(e.detail===0||performance.now()-poslednja>400)){rucno();sam(N[+b.dataset.i],boj);javi()}});
   paleta.innerHTML=PALETA.map(i=>nokatHTML(NIJANSE[i],i)).join("");
-  const uzmi=i=>{boj=i;dugmad(paleta,PALETA.indexOf(i));$("ime-boje").textContent=NIJANSE[i][0];cet.style.setProperty("--n",NIJANSE[i][1]);cet.style.setProperty("--s",NIJANSE[i][2])};
+  const uzmi=i=>{boj=i;dugmad(paleta,PALETA.indexOf(i));$("ime-boje").textContent=`No. ${PALETA.indexOf(i)+1}, ${NIJANSE[i][0]}`;cet.style.setProperty("--n",NIJANSE[i][1]);cet.style.setProperty("--s",NIJANSE[i][2])};
   paleta.addEventListener("click",e=>{const b=e.target.closest("button");if(b)uzmi(PALETA[[...paleta.children].indexOf(b)])});uzmi(12);
-  $("predlozi").innerHTML=PREDLOZI.map(([ime,b,vrh])=>`<button type="button" aria-pressed="false"><span aria-hidden="true">${b.map(i=>{const [,n,s]=NIJANSE[i],l=`linear-gradient(100deg,${n},${mesaj(n,s,.55)} 45%,${n})`;return `<i style="background:${vrh?`linear-gradient(#fff 32%,transparent 32%),${l}`:l}"></i>`}).join("")}</span>${ime}</button>`).join("");
+  $("predlozi").innerHTML=PREDLOZI.map(([ime,b,vrh],r)=>`<button type="button" aria-pressed="false"><span aria-hidden="true">${b.map(i=>{const [,n,s]=NIJANSE[i],l=`linear-gradient(100deg,${n},${mesaj(n,s,.55)} 45%,${n})`;return `<i style="background:${vrh?`linear-gradient(#fff 32%,transparent 32%),${l}`:l}"></i>`}).join("")}</span>${r+1}. ${ime}</button>`).join("");
   $("predlozi").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;krenula();predlog=[...$("predlozi").children].indexOf(b);oznaci();const [,k,vrh]=PREDLOZI[predlog];N.forEach((n,i)=>preliv(n,k[i],vrh,i*70));javi()});
   $("sve").addEventListener("click",()=>{rucno();N.forEach((n,i)=>preliv(n,boj,0,i*70));javi()});
   $("ispocetka").addEventListener("click",()=>{clearTimeout(javlja);javlja=0;N.forEach(cist);cet.classList.remove("vidi");dirano=proba=sklonjena=false;predlog=null;oznaci();traka2();oznake();trazi();if(ideje.boja){ideje.boja=null;osvezi();if(!potvrda.hidden)crtajPotvrdu()}por.textContent="Your colors go into the message. You make the final choice at the studio."});
@@ -455,7 +455,7 @@ function nokti(){
   $("uv-slika").addEventListener("touchend",e=>{if(ux===null||vise)return;const d=e.changedTouches[0].clientX-ux;ux=null;if(Math.abs(d)>45)list(d<0?1:-1)});
   lep.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();idi(k);slozi();K[sred()].focus({preventScroll:true})});
   lep.addEventListener("focusin",stani);
-  const uzmi=()=>{if(uv.open)uv.close();const b=K[sred()],u=+b.dataset.u;stani();ideje.slika={src:b.querySelector("img").getAttribute("src"),ime:b.dataset.ime.toLowerCase().replace("french","French"),broj:K.indexOf(b)+1};greska.textContent="";otvoreno=null;if(potvrda.hidden){izabrane.clear();izabrane.add(u);istakni(u);nokti()}else{osvezi();crtajPotvrdu()}$("termin").scrollIntoView({block:"start"})};
+  const uzmi=()=>{if(uv.open)uv.close();const b=K[sred()],u=+b.dataset.u;stani();ideje.slika={src:b.querySelector("img").getAttribute("src"),ime:`no. ${K.indexOf(b)+1}, ${b.dataset.ime.toLowerCase().replace("french","French")}`};greska.textContent="";otvoreno=null;if(potvrda.hidden){izabrane.clear();izabrane.add(u);istakni(u);nokti()}else{osvezi();crtajPotvrdu()}$("termin").scrollIntoView({block:"start"})};
   $("ovako").addEventListener("click",uzmi);
   lep.addEventListener("pointerdown",e=>{if(e.button>0||v)return;stani();v={id:e.pointerId,x:e.clientX,g:gde,t:e.timeStamp,px:e.clientX,br:0};povucen=0});
   addEventListener("pointermove",e=>{if(!v||e.pointerId!==v.id)return;const dx=e.clientX-v.x;if(!povucen&&Math.abs(dx)<6)return;if(!povucen){povucen=1;lep.classList.add("vuce")}
@@ -474,7 +474,7 @@ $("ideja-red").addEventListener("click",e=>{const b=e.target.closest("[data-r]")
 
 const mig=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;mig.disconnect();if(sat===null&&!otvoreno){const b=rec("sat");b.classList.add("mig");b.addEventListener("animationend",()=>b.classList.remove("mig"),{once:true})}},{threshold:.9,rootMargin:"0px 0px -90px 0px"});
 mig.observe(rec("sat"));
-const polja=[$("ime")];
+const polja=[$("ime"),$("telefon")];
 polja.forEach(e=>{e.addEventListener("input",()=>{e.removeAttribute("aria-invalid");greska.textContent=""});e.addEventListener("focus",()=>otvoreno&&otvori(null,false))});
 const porukaTekst=()=>{
   const d=DANI[dan],n=redom();
@@ -483,21 +483,22 @@ const porukaTekst=()=>{
     `Day: ${NEDELJA[d.getDay()]}, ${MES[d.getMonth()]} ${d.getDate()}`,
     `Time: ${sati(sat)}`,
     saOblikom()&&`Nails: ${DUZINE[izgled.duzina].toLowerCase()}, ${OBLICI[izgled.oblik].toLowerCase()}`,
-    ideje.slika&&`Look: photo no. ${ideje.slika.broj}, ${ideje.slika.ime}`,
+    ideje.slika&&`Image: ${ideje.slika.ime}`,
     ideje.boja&&`Color: ${ideje.boja.puno}`,
     `Price: ${din(n.reduce((a,i)=>a+USLUGE[i][3],0))}, ${traje(minuta())}`,"",
-    `My name is ${$("ime").value.trim()}. Is this time free?`].filter(x=>x!==false&&x!==null).join("\n");
+    `Name: ${$("ime").value.trim()}`,`Phone: ${$("telefon").value.trim()}`,"","Is this time free?"].filter(x=>x!==false&&x!==null).join("\n");
 };
 function crtajPotvrdu(){
   const t=porukaTekst(),k=encodeURIComponent(t),cifre=x=>x.replace(/\D/g,"");
-  potvrda.innerHTML=`<div class="pismo-vrh metal"><h3>Your message is ready.</h3></div><div class="pismo-telo potvrda-telo"><p class="oblak" id="oblak"></p><div class="posle"><a class="dugme dugme-boja" id="na-wa" href="https://wa.me/${cifre(POST.whatsapp)}?text=${k}" target="_blank" rel="noopener">Send on WhatsApp</a>${POST.viber?`<a class="dugme dugme-boja" href="viber://chat?number=%2B${cifre(POST.viber)}&draft=${k}">Send on Viber</a>`:""}<button type="button" class="tiho" id="kopiraj">Copy message</button><button type="button" class="tiho" id="izmeni">Edit booking</button></div><p class="sitno">${POST.whatsapp?"Your visit is booked once the studio replies.":"This is a demo with no studio number, so WhatsApp will ask you who to send it to."}</p></div>`;
+  const kanali=[POST.viber&&["Send on Viber",`viber://chat?number=%2B${cifre(POST.viber)}&draft=${k}`,"na-viber"],POST.sms&&["Send by SMS",`sms:+${cifre(POST.sms)}?&body=${k}`,"na-sms"],POST.whatsapp&&["Send on WhatsApp",`https://wa.me/${cifre(POST.whatsapp)}?text=${k}`,"na-wa"]].filter(Boolean);
+  potvrda.innerHTML=`<div class="pismo-vrh metal"><h3>Your message is ready.</h3></div><div class="pismo-telo potvrda-telo"><p class="oblak" id="oblak"></p><div class="posle"><div class="kanali">${kanali.map(([n,h,id])=>`<a class="dugme dugme-boja" id="${id}" href="${h}">${n}</a>`).join("")}</div><button type="button" class="tiho" id="kopiraj">Copy message</button><button type="button" class="tiho" id="izmeni">Edit booking</button></div><p class="sitno">On a computer, copy the message and send it from your phone. This is a demo, so it goes to the designers of this site, not to a studio.</p></div>`;
   $("oblak").textContent=t;
   $("kopiraj").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch{const r=document.createRange();r.selectNodeContents($("oblak"));const o=getSelection();o.removeAllRanges();o.addRange(r);b.textContent="Selected, now copy it"}setTimeout(()=>{b.textContent="Copy message"},2500)});
   $("izmeni").addEventListener("click",()=>{potvrda.hidden=true;pismo.hidden=false;osvezi();rec("usluge").focus({preventScroll:true});$("termin").scrollIntoView({block:"start"})});
 }
 pismo.addEventListener("submit",e=>{
   e.preventDefault();
-  const [ime]=polja,g=!izabrane.size?["Choose at least one service.","usluge"]:sat===null?["Choose a time.","sat"]:!ime.value.trim()?["Enter your name.",ime]:null;
+  const [ime,tel]=polja,g=!izabrane.size?["Choose at least one service.","usluge"]:sat===null?["Choose a time.","sat"]:!ime.value.trim()?["Enter your name.",ime]:tel.value.replace(/\D/g,"").length<7?["Enter your phone number, so the studio can reply.",tel]:null;
   if(g){greska.textContent=g[0];if(typeof g[1]==="string"){otvori(g[1]);pokazi(rec(g[1]))}else{g[1].setAttribute("aria-invalid","true");g[1].focus()}return}
   otvori(null,false);
   crtajPotvrdu();

@@ -310,5 +310,7 @@ h1,.h1{font-size:min(16.2vw,9.4svh);white-space:nowrap;line-height:.96;letter-sp
 
 .usluge-red{grid-template-columns:repeat(5,auto)}
 .oblak{margin:0;padding:16px 18px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 1px 5px rgba(20,24,28,.14);font-size:17px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
-.posle .dugme{width:100%;text-align:center}
+@media (min-width:375px) and (max-width:859px){.oz{width:98px}}
+.kanali{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
+.kanali .dugme{justify-self:stretch;padding-inline:12px;text-align:center}
 .potvrda-telo .sitno{margin-top:14px}

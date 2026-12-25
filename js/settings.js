@@ -1,6 +1,7 @@
 window.SETTINGS={
+  viber:"+381677770623",
+  sms:"+381677770623",
   whatsapp:"",
-  viber:"",
   currency:"$",
   opens:9,
   closes:19,

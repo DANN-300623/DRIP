@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 52V28C16 14 24 6 32 6s16 8 16 22v24c0 4-6 6-16 6s-16-2-16-6z' fill='%231C3A74'/%3E%3Cpath d='M25 20v18' stroke='%238FB4E8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/lak.css?v=15">
+<link rel="stylesheet" href="css/lak.css?v=16">
 </head>
 <body>
 <a class="preskoci" href="#termin">Skip to booking</a>
@@ -93,11 +93,12 @@
           <p><span class="oz">Day</span> <button type="button" data-t="dan"></button></p>
           <p><span class="oz">Time</span> <button type="button" data-t="sat"></button></p>
           <p><label class="oz" for="ime">My name</label> <input id="ime" name="ime" placeholder="your name" autocomplete="given-name" maxlength="40"></p>
+          <p><label class="oz" for="telefon">My phone</label> <input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="your phone" autocomplete="tel" maxlength="20"></p>
           <p id="rec-ideja"><span class="oz">Idea</span> <button type="button" class="po-zelji" data-t="ideja">add a photo or color</button></p>
         </div>
         <p class="greska" id="greska" role="alert"></p>
         <button class="dugme dugme-boja" type="submit">Create my message</button>
-        <p class="sitno">We write the message, you send it. Your visit is booked once the studio replies.</p>
+        <p class="sitno">We write the message, you send it on Viber or by SMS. Your visit is booked once the studio replies.</p>
         </div>
       </form>
       <div class="pismo" id="potvrda" tabindex="-1" hidden></div>
@@ -155,7 +156,7 @@
   <span>This business is not real. Sample website by <b style="color:#F28670">DANN.web.workshop</b></span>
 </div>
 
-<script src="js/settings.js?v=1"></script>
-<script src="js/lak.js?v=15"></script>
+<script src="js/settings.js?v=2"></script>
+<script src="js/lak.js?v=16"></script>
 </body>
 </html>
